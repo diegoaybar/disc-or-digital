@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disc or Digital · PS5 price tracker</title>
+<meta name="description" content="Compare the PlayStation Store price of every tracked PS5 game with disc prices at Amazon, Walmart, Target, Best Buy and GameStop.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; padding-block: 64px 48px; }
+.hero p.lead { color: var(--t2); font-size: 17px; margin-top: 16px; max-width: 34em; }
+.search { position: relative; margin-top: 32px; max-width: 520px; }
+.search .ico { position: absolute; left: 16px; top: 16px; color: var(--t3); }
+.sg { position: absolute; left: 0; right: 0; top: 52px; z-index: 5; background: var(--s2); border: 1px solid var(--line2); border-radius: var(--r-card); padding: 4px; box-shadow: 0 12px 32px rgba(0,0,0,.4); }
+.sg-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--r-ctl); font-size: 14px; }
+.sg-item.on, a.sg-item:hover { background: var(--s3); }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.quick a { font-size: 13px; color: var(--t2); padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r-ctl); transition: color .15s var(--ease), border-color .15s var(--ease); }
+.quick a:hover { color: var(--t1); border-color: var(--line2); }
+
+/* Hero preview: today's biggest gap, as a case and two receipts */
+.pick { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: end; padding: 24px; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.pick .eyebrow { color: var(--t2); font-size: 13px; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; }
+.pick .rcpts { display: grid; gap: 12px; }
+.pick .receipt { padding: 14px 16px 18px; }
+.pick .nm { grid-column: 1 / -1; font-size: 18px; font-weight: 500; }
+
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.figures div { padding: 20px 24px; border-left: 1px solid var(--line); }
+.figures div:first-child { border-left: 0; padding-left: 0; }
+.figures .v { font-family: var(--mono); font-size: 28px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.figures .l { color: var(--t2); font-size: 13px; }
+
+.rank td:first-child { width: 56px; padding-right: 0; }
+.rank .case { width: 40px; padding: 3px 3px 3px 6px; border-radius: 4px; }
+.rank .case::before { display: none; }
+.rank .case .ph { font-size: 0; }
+.rank .gname { font-weight: 500; }
+.rank .bar { height: 4px; border-radius: 2px; background: var(--s3); margin-top: 6px; max-width: 160px; }
+.rank .bar i { display: block; height: 100%; border-radius: 2px; background: var(--t2); }
+.rank .bar.disc i { background: var(--good); }
+
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; color: var(--t3); font-family: var(--mono); }
+details[open] summary::after { content: "−"; }
+details p { color: var(--t2); padding-bottom: 16px; max-width: 64ch; }
+
+@media (max-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px; } .faq { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 720px) {
+  .pick { grid-template-columns: 112px minmax(0, 1fr); padding: 16px; gap: 16px; }
+  .pick .rcpts .receipt:nth-child(2) { display: none; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures div { padding: 16px 0; border-left: 0; }
+  .rank .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./"><img src="logo.svg" alt="" width="22" height="22">Disc or Digital</a>
+  <nav class="nav"><a href="#disc">Cheaper on disc</a><a href="#sale">PS Store deals</a><a href="#all">All games</a><a href="#how">How it works</a></nav>
+  <span class="region">United States · USD</span>
+</div></header>
+<div id="banner"></div>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Digital or disc: see which PS5 copy is cheaper today</h1>
+    <p class="lead">We check the PlayStation Store and new discs at Amazon, Walmart, Target, Best Buy and GameStop, log every price daily and tell you whether a deal is a real low.</p>
+    <form class="search" id="sform" role="search">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="field" id="q" type="search" placeholder="Search PS5 games" autocomplete="off" aria-label="Search PS5 games">
+      <div class="sg" id="sg" hidden></div>
+    </form>
+    <div class="quick"><a href="#disc">Cheaper on disc today</a><a href="#sale">On sale on PS Store</a><a href="#all">Every tracked game</a></div>
+  </div>
+  <div id="pick"></div>
+</section>
+
+<section class="wrap"><div class="figures" id="figures"></div></section>
+
+<section class="wrap sec" id="disc">
+  <div class="sec-head"><h2>Cheaper on disc today</h2><a href="#all">All games</a></div>
+  <div class="cards" id="discCards"></div>
+</section>
+
+<section class="wrap sec" id="sale">
+  <div class="sec-head"><h2>On sale on PlayStation Store</h2><a href="#all">All games</a></div>
+  <div class="cards" id="saleCards"></div>
+</section>
+
+<section class="wrap sec" id="all">
+  <div class="sec-head"><h2>Every tracked game, ranked by price gap</h2><span class="t3" id="updated"></span></div>
+  <div class="panel scroll" style="padding-block: 16px"><table class="rank" id="rank"></table></div>
+</section>
+
+<section class="wrap sec" id="how">
+  <div class="faq">
+    <h2>How Disc or Digital works</h2>
+    <div>
+      <details open><summary>Where do the prices come from</summary><p>PS Store prices, PS Plus prices, sale end dates and cover art come from the PlatPrices developer API. Disc prices come from Google Shopping listings, read through SerpApi, for new copies sold by Amazon, Walmart, Target, Best Buy and GameStop.</p></details>
+      <details><summary>How often prices update</summary><p>PS Store prices are checked every 6 hours and disc prices every 48 hours, to stay inside the free SerpApi plan. Each game page has a refresh button. The lowest price of each day is kept per store, which is what the price history chart shows.</p></details>
+      <details><summary>What the true cost includes</summary><p>The receipt on each game page adds sales tax, shipping and, if you own a PS5 Digital Edition, a share of the disc drive. It subtracts what you could get back by selling the disc, estimated from current pre-owned listings. Digital games can't be resold.</p></details>
+      <details><summary>Why history starts on the day you add a game</summary><p>Price history is logged by this app, one point per store per day, starting from the first check. The PS Store all-time low shown on game pages comes from PlatPrices when their API provides it.</p></details>
+      <details><summary>Is this affiliated with Sony or the retailers</summary><p>No. It is an independent tracker. Always confirm the price on the store before buying.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="./"><img src="logo.svg" alt="" width="22" height="22">Disc or Digital</a></div>
+  <div>
+    <p>PS Store data from PlatPrices. Disc listings from Google Shopping via SerpApi. Prices are collected automatically, can be out of date and are not an offer to sell.</p>
+    <p>Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment, Amazon, Walmart, Target, Best Buy or GameStop. Game titles and cover art belong to their owners and are shown for reference.</p>
+  </div>
+</div></footer>
+
+<script type="module" src="home.js"></script>
+</body>
+</html>

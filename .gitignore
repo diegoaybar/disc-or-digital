@@ -1,0 +1,6 @@
+.env
+data/demo/
+public/api/
+node_modules/
+.DS_Store
+data/v1-static-prototype.html
