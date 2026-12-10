@@ -1,0 +1,239 @@
+{
+ "games": {
+  "fatal-frame-ii-crimson-butterfly-remake": {
+   "added": 1796902437400,
+   "name": "Fatal Frame II: Crimson Butterfly Remake",
+   "meta": {
+    "title": "FATAL FRAME II: Crimson Butterfly REMAKE",
+    "publisher": "KOEI TECMO America",
+    "release": "2026-03-12",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202510/0907/5d0a671d665608f495779fb0ee4113b8c1c7146835a5d9f4.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202510/0907/821dc3a00430751c9dede410e6cdb5bc11c708e7b727fb60.jpg",
+    "storeUrl": "https://store.playstation.com/en-us/concept/10016680",
+    "productId": "JP0106-PPSA32802_00-CRIBATTFFF000020"
+   },
+   "ps": {
+    "price": 29.99,
+    "regular": 49.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": "2026-12-22T07:59:00.000Z",
+    "lowest30": 49.99,
+    "launch": 49.99
+   },
+   "ps_checked": 1796902437903
+  },
+  "astro-bot": {
+   "added": 1796902437400,
+   "name": "Astro Bot",
+   "meta": {
+    "title": "ASTRO BOT",
+    "publisher": "Sony Interactive Entertainment",
+    "release": "2024-09-06",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/0d05cb43413f28a641ac0c40fc272c70bbe194f6ade4b175.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202406/0500/80ecf657918558eeef8da3ee4cef326e4517d34e6c69d950.jpg",
+    "storeUrl": "https://store.playstation.com/en-us/product/UP9000-PPSA21564_00-0000000000000000",
+    "productId": "UP9000-PPSA21564_00-0000000000000000"
+   },
+   "ps": {
+    "price": 59.99,
+    "regular": 59.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902440089
+  },
+  "ghost-of-yotei": {
+   "added": 1796902437400,
+   "name": "Ghost of Yotei",
+   "meta": {
+    "title": "Ghost of Yōtei™ Complete Edition",
+    "publisher": "Sony Interactive Entertainment",
+    "release": "2026-08-12",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/69aec945257a89024dacc58aa1cee424ffce6bd17dae9052.jpg",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/6b25d115aa9c67253d90d788cac632064dcc9d5b68abc2bc.png",
+    "storeUrl": "https://store.playstation.com/en-us/concept/10003923",
+    "productId": "UP9000-PPSA26344_00-GHOST2CE00000000"
+   },
+   "ps": {
+    "price": 69.99,
+    "regular": 69.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902442283
+  },
+  "death-stranding-2-on-the-beach": {
+   "added": 1796902437400,
+   "name": "Death Stranding 2: On the Beach",
+   "meta": {
+    "title": "DEATH STRANDING 2: ON THE BEACH",
+    "publisher": "Sony Interactive Entertainment",
+    "release": "2025-06-26",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202503/0316/dc497191f919cd416fca2d188ad6036a6068a82fff59b3f6.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202503/0316/b185e1dc1fd590949ec81e38a0a1269a8285968fa5009c96.png",
+    "storeUrl": "https://store.playstation.com/en-us/product/JP9000-PPSA02015_00-DS2OTB0000000001",
+    "productId": "JP9000-PPSA02015_00-DS2OTB0000000001"
+   },
+   "ps": {
+    "price": 63.09,
+    "regular": 69.99,
+    "plus": null,
+    "inPlusCatalog": true,
+    "saleEnds": null,
+    "lowest30": 39.89,
+    "launch": 69.99
+   },
+   "ps_checked": 1796902444464
+  },
+  "monster-hunter-wilds": {
+   "added": 1796902437400,
+   "name": "Monster Hunter Wilds",
+   "meta": {
+    "title": "Monster Hunter Wilds",
+    "publisher": "Capcom U.S.A., Inc.",
+    "release": "2025-02-28",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202409/0506/ad5fa6b96324ad533229a4efa620e84b5c9935a35e8ee3f0.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202409/0506/22b81c7c1b280be4d2586529fc086646fd5d3912c95f74f8.png",
+    "storeUrl": "https://store.playstation.com/en-us/product/UP0102-PPSA07862_00-MHWILDSSTANDARD0",
+    "productId": "UP0102-PPSA07862_00-MHWILDSSTANDARD0"
+   },
+   "ps": {
+    "price": 39.99,
+    "regular": 39.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902446645
+  },
+  "final-fantasy-vii-rebirth": {
+   "added": 1796902437400,
+   "name": "Final Fantasy VII Rebirth",
+   "meta": {
+    "title": "FINAL FANTASY VII REBIRTH",
+    "publisher": "SQUARE ENIX CO. LTD.",
+    "release": "2024-02-29",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202308/3005/6de6b1c4b0c475b5c28fd2011655ab8206ed846926fa1671.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202308/3005/4a13ce96b9aee645c5e513658e93d7a19da511e7ef3501d9.png",
+    "storeUrl": "https://store.playstation.com/en-us/product/UP0082-PPSA08666_00-0783148264580163",
+    "productId": "UP0082-PPSA08666_00-0783148264580163"
+   },
+   "ps": {
+    "price": 7.49,
+    "regular": 49.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": "2026-12-22T07:59:00.000Z",
+    "lowest30": 49.99,
+    "launch": 69.99
+   },
+   "ps_checked": 1796902448786
+  },
+  "marvels-spider-man-2": {
+   "added": 1796902437400,
+   "name": "Marvel's Spider-Man 2",
+   "meta": {
+    "title": "Marvel’s Spider-Man 2",
+    "publisher": "Sony Interactive Entertainment",
+    "release": "2023-10-20",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/60eca3ac155247e21850c7d075d01ebf0f3f5dbf19ccd2a1.jpg",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/97e9f5fa6e50c185d249956c6f198a2652a9217e69a59ecd.jpg",
+    "storeUrl": "https://store.playstation.com/en-us/product/UP9000-PPSA03016_00-MARVELSPIDERMAN2",
+    "productId": "UP9000-PPSA03016_00-MARVELSPIDERMAN2"
+   },
+   "ps": {
+    "price": 69.99,
+    "regular": 69.99,
+    "plus": null,
+    "inPlusCatalog": true,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902450936
+  },
+  "silent-hill-f": {
+   "added": 1796902437400,
+   "name": "Silent Hill f",
+   "meta": {
+    "title": "SILENT HILL f",
+    "publisher": "KONAMI",
+    "release": "2025-09-25",
+    "platforms": [
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202505/0704/ac8ee550a288cb7d095374a35c14ff0fdbf185b56ce7478a.png",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202505/0704/0ac946cfb6a43dee36df577f682cac09f8e2364c516a3a2d.png",
+    "storeUrl": "https://store.playstation.com/en-us/product/JP0101-PPSA21159_00-MAINGAME00000000",
+    "productId": "JP0101-PPSA21159_00-MAINGAME00000000"
+   },
+   "ps": {
+    "price": 69.99,
+    "regular": 69.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902453081
+  },
+  "elden-ring-nightreign": {
+   "added": 1796902437400,
+   "name": "Elden Ring Nightreign",
+   "meta": {
+    "title": "ELDEN RING NIGHTREIGN PS4 & PS5",
+    "publisher": "Bandai Namco Entertainment America Inc.",
+    "release": "2025-05-30",
+    "platforms": [
+     "PS4",
+     "PS5"
+    ],
+    "cover": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2901/6a6d640665d7f579f0cae5d7337785252adc03abb49a0a37.jpg",
+    "backdrop": "https://image.api.playstation.com/vulcan/ap/rnd/202412/1301/9d6830c7fe7d599c0e9e610ee83f3fd442b00657e6d8d1fe.jpg",
+    "storeUrl": "https://store.playstation.com/en-us/product/UP0700-PPSA25380_00-ERSL000000000000",
+    "productId": "UP0700-PPSA25380_00-ERSL000000000000"
+   },
+   "ps": {
+    "price": 39.99,
+    "regular": 39.99,
+    "plus": null,
+    "inPlusCatalog": false,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
+   },
+   "ps_checked": 1796902455220
+  }
+ }
+}

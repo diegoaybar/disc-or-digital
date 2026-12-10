@@ -1,64 +1,62 @@
 # Disc or Digital
 
-A PS5 price tracker that compares the PlayStation Store price of each game with new-disc prices at Amazon, Walmart, Target, Best Buy and GameStop, and tells you which copy is cheaper once tax, shipping and resale are counted.
+A PS5 price tracker that compares the PlayStation Store price of each game with new-disc prices at Best Buy and eBay, and tells you which copy is cheaper once tax, shipping and resale are counted.
 
-The site is static and runs on GitHub Pages. A scheduled GitHub Action fetches prices every 6 hours, commits the price history to `data/live/` and redeploys the site.
+The site is static and runs on GitHub Pages. A scheduled GitHub Action checks prices every 6 hours, commits the price history to `data/live/` and redeploys the site. Everything it uses is free.
 
-## Go live
+## Data sources
 
-1. Add two repository secrets (Settings → Secrets and variables → Actions):
+| Source | What it gives | Key |
+| --- | --- | --- |
+| PlayStation Store pages | Price, sale price and end date, PS Plus catalog, 30-day low, publisher, release date, box art | None |
+| Best Buy Products API | New disc price, regular price, link | Free, [developer.bestbuy.com](https://developer.bestbuy.com) |
+| eBay Browse API | Cheapest new disc with shipping, used listings for the resale estimate | Free, [developer.ebay.com](https://developer.ebay.com/my/keys) (production keyset) |
 
-   | Secret | What it gives | Where to get it |
-   | --- | --- | --- |
-   | `PLATPRICES_KEY` | PS Store price, PS Plus price, sale end date, cover art, trophies | PlatPrices "Price API for Developers" (footer of platprices.com) |
-   | `SERPAPI_KEY` | Disc prices and pre-owned listings from Google Shopping | serpapi.com, free plan has 250 searches a month |
+PS Store prices are read from each game's public store page, which is unofficial. If Sony changes the page, `lib/psstore.js` is the one file to fix. The job fetches about 10 pages every 6 hours, two seconds apart.
 
-   Or from a terminal:
+Amazon, Walmart and Target have no free price APIs, so they aren't included.
 
-   ```bash
-   gh secret set PLATPRICES_KEY
-   gh secret set SERPAPI_KEY
-   ```
+## Turn on disc prices
 
-2. Run the workflow once: Actions → Update prices and deploy → Run workflow.
+Add the keys as repository secrets:
 
-Until the secrets exist, the site shows made-up demo prices with a banner saying so.
+```bash
+gh secret set BESTBUY_KEY
+gh secret set EBAY_CLIENT_ID
+gh secret set EBAY_CLIENT_SECRET
+```
 
-Optional repository variables: `PLATPRICES_REGION` (default `US`) and `DISC_REFRESH_HOURS` (default `48`, which keeps 9 games inside the free SerpApi plan; each game uses one search per disc refresh).
+Then run Actions → Update prices and deploy → Run workflow, or wait for the next scheduled run.
 
 ## Track more games
 
-Add a line to `data/games.json` and push. The game appears after the next run.
+Add a line to `data/games.json` with the game's PS Store page, either `concept/<id>` or `product/<id>` from its store URL, and push:
+
+```json
+{ "slug": "astro-bot", "name": "Astro Bot", "ps": "product/UP9000-PPSA21564_00-0000000000000000" }
+```
+
+`name` is what Best Buy and eBay are searched for.
 
 ## Run it locally
 
 Needs Node 22 or newer. No packages to install.
 
 ```bash
-cp .env.example .env    # optional: paste your keys
+cp .env.example .env    # optional: disc keys
 npm start               # http://localhost:5173
 ```
-
-### Check the PlatPrices field mapping
-
-The PlatPrices docs could not be read while this was built, so `lib/platprices.js` reads each value from several likely field names. With your key in `.env`:
-
-```bash
-npm run debug:platprices -- "Astro Bot"
-```
-
-It prints the raw response next to what the app made of it. If something comes back empty, add the real field name to the matching `pick(...)` call.
 
 ## Files
 
 ```
-lib/build.js         fetches due prices, saves history, writes public/api/*.json
-lib/platprices.js    PS Store data
-lib/serpapi.js       disc listings: PS5 only, title match, cheapest new copy per store
+lib/build.js         checks due prices, saves history, writes public/api/*.json
+lib/psstore.js       reads PS Store pages
+lib/bestbuy.js       Best Buy API
+lib/ebay.js          eBay API
+lib/match.js         keeps only listings that are the PS5 disc of the game
 lib/store.js         state.json plus one CSV of daily prices per game
-lib/demo.js          demo data when no keys are set
 public/              the site GitHub Pages serves
 data/games.json      tracked games
 data/live/           price history, committed by the Action
-.github/workflows/   the 6-hourly update and deploy
 ```

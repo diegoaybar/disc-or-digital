@@ -1,8 +1,8 @@
-import { $, esc, money, pct, api, caseHTML, demoBanner, fmtDate, parseDay, daysUntil, ago, ICON } from "./shared.js";
+import { $, esc, money, pct, api, caseHTML, keysBanner, fmtDate, parseDay, daysUntil, ago, ICON } from "./shared.js";
 
 const slug = new URLSearchParams(location.search).get("g") || "";
 const DRIVE = 79.99, DRIVE_SPREAD = 8;
-const STORE_NAMES = { ps: "PS Store", ps_plus: "PS Store, PS Plus", amazon: "Amazon", walmart: "Walmart", target: "Target", bestbuy: "Best Buy", gamestop: "GameStop" };
+const STORE_NAMES = { ps: "PS Store", ps_plus: "PS Store, PS Plus", bestbuy: "Best Buy", ebay: "eBay" };
 const GREYS = ["#9a9aa3", "#7d7d86", "#65656e", "#52525a"];
 let G = null, range = 365, hidden = new Set(["ps_plus"]);
 
@@ -15,9 +15,10 @@ const store = {
 function renderHero(s) {
   const g = s.game, m = g.meta;
   document.title = `${g.name} price: PS Store vs disc · Disc or Digital`;
-  $("#banner").innerHTML = demoBanner(s);
+  $("#banner").innerHTML = keysBanner(s);
   $("#crumbName").textContent = g.name;
   $("#case").innerHTML = caseHTML(g);
+  $("#backdrop").style.backgroundImage = m.backdrop ? `url("${encodeURI(m.backdrop)}")` : "";
   $("#title").textContent = g.name;
   const chips = [
     ...(m.platforms?.length ? m.platforms : ["PS5"]).map((p) => `<span class="chip">${esc(p)}</span>`),
@@ -47,7 +48,7 @@ function renderBuy(g) {
   const psNote = !ps ? "No PS Store price yet"
     : g.psAtl && ps.price < ps.regular ? "Lowest price logged"
     : ends != null && ends >= 0 ? `Sale ends ${fmtDate(ps.saleEnds, { month: "short", day: "numeric" })}, in ${ends} day${ends === 1 ? "" : "s"}`
-    : ps.lowest ? `All-time low ${money(ps.lowest)}` : "Full price";
+    : ps.lowest30 ? `Lowest in the 30 days before ${money(ps.lowest30)}` : "Full price";
   const row = (o) => {
     const off = pct(o.price, o.regular);
     const low = g.lows[o.store] && o.price <= g.lows[o.store].price && Object.keys(g.history[o.store] || {}).length > 1;
@@ -62,7 +63,7 @@ function renderBuy(g) {
   const storeUrl = g.meta.storeUrl;
   $("#buy").innerHTML = `<h2>Where to buy</h2>
     <${storeUrl ? "a" : "div"} class="offer dig" ${storeUrl ? `href="${esc(storeUrl)}" target="_blank" rel="noopener"` : ""}>
-      <div><div class="st">PlayStation Store</div><div class="kind">Digital${ps?.plus ? `, ${money(ps.plus)} with PS Plus` : ""}</div></div>
+      <div><div class="st">PlayStation Store</div><div class="kind">Digital${ps?.plus ? `, ${money(ps.plus)} with PS Plus` : ""}${ps?.inPlusCatalog ? ", included with PS Plus Extra" : ""}</div></div>
       <div class="pr ${ps?.price === cheapest ? "best" : ""}">${money(ps?.price)}</div>
       ${storeUrl ? ICON.ext : "<span></span>"}
       <div class="note ${g.psAtl ? "good" : ""}">${ps && ps.price < ps.regular ? `<s>${money(ps.regular)}</s> −${pct(ps.price, ps.regular)}% · ` : ""}${esc(psNote)}</div>
@@ -140,11 +141,12 @@ function renderVerdict(r) {
     : `<div class="big">Buy ${where}: <em>${money(r.diff)} less</em></div><p>After tax${$("#resell").checked && r.discWins ? " and selling the disc back" : ""}, digital costs ${money(r.dig)} and the disc ${money(r.disc)}.${timing}</p>`;
 }
 
+let s0 = { sources: {} };
 function renderUsed(g) {
   const u = g.used || [];
   $("#used").innerHTML = u.length
     ? `<thead><tr><th>Seller</th><th class="n">Price</th></tr></thead><tbody>${u.map((o) => `<tr><td>${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.storeName)}</a>` : esc(o.storeName)}<div class="t3" style="font-size:12px">${esc(o.title)}</div></td><td class="n">${money(o.price)}</td></tr>`).join("")}</tbody>`
-    : `<tbody><tr><td class="t3">No pre-owned listings found. The resale estimate uses 40% of the best new-disc price</td></tr></tbody>`;
+    : `<tbody><tr><td class="t3">${s0.sources.ebay ? "No used listings found." : "Used listings appear once the eBay keys are added."} The resale estimate uses 40% of the best new-disc price</td></tr></tbody>`;
 }
 
 /* ---------- Chart ---------- */
@@ -255,7 +257,7 @@ function leave() { tip.hidden = true; svg.querySelector("#cross")?.setAttribute(
 
 /* ---------- Load ---------- */
 function render(s) {
-  G = s.game;
+  G = s.game; s0 = s;
   renderHero(s); renderBuy(G); renderUsed(G);
   defaults(G); calc();
   renderLegend(seriesList(G)); draw();

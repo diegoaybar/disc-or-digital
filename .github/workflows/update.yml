@@ -32,10 +32,9 @@ jobs:
       - name: Fetch prices and build data
         run: node scripts/update.js
         env:
-          PLATPRICES_KEY: ${{ secrets.PLATPRICES_KEY }}
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-          PLATPRICES_REGION: ${{ vars.PLATPRICES_REGION || 'US' }}
-          DISC_REFRESH_HOURS: ${{ vars.DISC_REFRESH_HOURS || '48' }}
+          BESTBUY_KEY: ${{ secrets.BESTBUY_KEY }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
 
       - name: Commit price history
         run: |

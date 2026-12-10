@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Disc or Digital · PS5 price tracker</title>
-<meta name="description" content="Compare the PlayStation Store price of every tracked PS5 game with disc prices at Amazon, Walmart, Target, Best Buy and GameStop.">
+<meta name="description" content="Compare the PlayStation Store price of every tracked PS5 game with new disc prices at Best Buy and eBay.">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ details p { color: var(--t2); padding-bottom: 16px; max-width: 64ch; }
 <section class="wrap hero">
   <div>
     <h1>Digital or disc: see which PS5 copy is cheaper today</h1>
-    <p class="lead">We check the PlayStation Store and new discs at Amazon, Walmart, Target, Best Buy and GameStop, log every price daily and tell you whether a deal is a real low.</p>
+    <p class="lead">We check the PlayStation Store and new discs at Best Buy and eBay every 6 hours, keep the price history and tell you whether a deal is a real low.</p>
     <form class="search" id="sform" role="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input class="field" id="q" type="search" placeholder="Search PS5 games" autocomplete="off" aria-label="Search PS5 games">
@@ -104,10 +104,10 @@ details p { color: var(--t2); padding-bottom: 16px; max-width: 64ch; }
   <div class="faq">
     <h2>How Disc or Digital works</h2>
     <div>
-      <details open><summary>Where do the prices come from</summary><p>PS Store prices, PS Plus prices, sale end dates and cover art come from the PlatPrices developer API. Disc prices come from Google Shopping listings, read through SerpApi, for new copies sold by Amazon, Walmart, Target, Best Buy and GameStop.</p></details>
-      <details><summary>How often prices update</summary><p>PS Store prices are checked every 6 hours and disc prices every 48 hours, to stay inside the free SerpApi plan. Each game page has a refresh button. The lowest price of each day is kept per store, which is what the price history chart shows.</p></details>
-      <details><summary>What the true cost includes</summary><p>The receipt on each game page adds sales tax, shipping and, if you own a PS5 Digital Edition, a share of the disc drive. It subtracts what you could get back by selling the disc, estimated from current pre-owned listings. Digital games can't be resold.</p></details>
-      <details><summary>Why history starts on the day you add a game</summary><p>Price history is logged by this app, one point per store per day, starting from the first check. The PS Store all-time low shown on game pages comes from PlatPrices when their API provides it.</p></details>
+      <details open><summary>Where do the prices come from</summary><p>PS Store prices, PS Plus prices, sale end dates and box art are read from each game's public PlayStation Store page. Disc prices come from the official Best Buy and eBay APIs: the cheapest new copy at each, plus used eBay listings for the resale estimate. Amazon, Walmart and Target don't offer free price APIs, so they aren't included.</p></details>
+      <details><summary>How often prices update</summary><p>A scheduled job checks every store every 6 hours and rebuilds the site. The last price of each day is kept per store, which is what the price history chart shows.</p></details>
+      <details><summary>What the true cost includes</summary><p>The receipt on each game page adds sales tax, shipping and, if you own a PS5 Digital Edition, a share of the disc drive. It subtracts what you could get back by selling the disc, estimated from current used listings on eBay. Digital games can't be resold.</p></details>
+      <details><summary>Why history starts on the day you add a game</summary><p>Price history is logged by this site, one point per store per day, starting from the first check. Game pages also show the PS Store's own lowest price in the last 30 days.</p></details>
       <details><summary>Is this affiliated with Sony or the retailers</summary><p>No. It is an independent tracker. Always confirm the price on the store before buying.</p></details>
     </div>
   </div>
@@ -117,8 +117,8 @@ details p { color: var(--t2); padding-bottom: 16px; max-width: 64ch; }
 <footer><div class="wrap">
   <div><a class="logo" href="./"><img src="logo.svg" alt="" width="22" height="22">Disc or Digital</a></div>
   <div>
-    <p>PS Store data from PlatPrices. Disc listings from Google Shopping via SerpApi. Prices are collected automatically, can be out of date and are not an offer to sell.</p>
-    <p>Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment, Amazon, Walmart, Target, Best Buy or GameStop. Game titles and cover art belong to their owners and are shown for reference.</p>
+    <p>PS Store prices read from the public PlayStation Store. Disc prices from the Best Buy and eBay APIs. Prices are collected automatically, can be out of date and are not an offer to sell.</p>
+    <p>Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment, Best Buy or eBay. Game titles and cover art belong to their owners and are shown for reference.</p>
   </div>
 </div></footer>
 

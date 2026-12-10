@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <style>
+.band { position: relative; isolation: isolate; }
+.backdrop { position: absolute; inset: 0 0 auto; height: 560px; z-index: -1; background: center 25% / cover no-repeat; opacity: .18; -webkit-mask-image: linear-gradient(#000 30%, transparent); mask-image: linear-gradient(#000 30%, transparent); }
 .crumb { display: flex; gap: 8px; color: var(--t3); font-size: 13px; padding-top: 24px; }
 .crumb a:hover { color: var(--t1); }
 .crumb span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -76,6 +78,7 @@ a.offer:hover { background: var(--s2); }
 <div id="banner"></div>
 
 <main>
+<div class="band"><div class="backdrop" id="backdrop"></div>
 <div class="wrap crumb"><a href="./">Home</a><span>/</span><a href="./#all">PS5 games</a><span>/</span><span id="crumbName">…</span></div>
 
 <section class="wrap ghero" id="ghero">
@@ -91,6 +94,7 @@ a.offer:hover { background: var(--s2); }
   </div>
   <div class="panel buy" id="buy"></div>
 </section>
+</div>
 
 <section class="wrap">
   <div class="panel">
@@ -126,7 +130,7 @@ a.offer:hover { background: var(--s2); }
     <div class="side">
       <div class="panel">
         <h2>Pre-owned market</h2>
-        <p class="t2" style="margin-bottom: 12px">What used copies list for, which sets the resale estimate</p>
+        <p class="t2" style="margin-bottom: 12px">Used copies on eBay, which set the resale estimate</p>
         <div class="scroll"><table id="used"></table></div>
       </div>
       <div class="panel">
@@ -150,8 +154,8 @@ a.offer:hover { background: var(--s2); }
 <footer><div class="wrap">
   <div><a class="logo" href="./"><img src="logo.svg" alt="" width="22" height="22">Disc or Digital</a></div>
   <div>
-    <p>PS Store data from PlatPrices. Disc listings from Google Shopping via SerpApi. Prices are collected automatically, can be out of date and are not an offer to sell.</p>
-    <p>Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment, Amazon, Walmart, Target, Best Buy or GameStop. Game titles and cover art belong to their owners and are shown for reference.</p>
+    <p>PS Store prices read from the public PlayStation Store. Disc prices from the Best Buy and eBay APIs. Prices are collected automatically, can be out of date and are not an offer to sell.</p>
+    <p>Not affiliated with, endorsed or sponsored by Sony Interactive Entertainment, Best Buy or eBay. Game titles and cover art belong to their owners and are shown for reference.</p>
   </div>
 </div></footer>
 

@@ -2,14 +2,13 @@
   "name": "disc-or-digital",
   "version": "1.0.0",
   "private": true,
-  "description": "PS5 price tracker: PS Store digital price vs disc prices at Amazon, Walmart, Target, Best Buy and GameStop",
+  "description": "PS5 price tracker: PS Store digital price vs disc prices at Best Buy and eBay",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "start": "node server.js",
-    "update": "node scripts/update.js",
-    "debug:platprices": "node scripts/debug-platprices.js"
+    "update": "node scripts/update.js"
   }
 }

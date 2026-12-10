@@ -1,11 +1,11 @@
 [
-  { "slug": "fatal-frame-ii-crimson-butterfly-remake", "name": "Fatal Frame II: Crimson Butterfly Remake" },
-  { "slug": "astro-bot", "name": "Astro Bot" },
-  { "slug": "ghost-of-yotei", "name": "Ghost of Yotei" },
-  { "slug": "death-stranding-2-on-the-beach", "name": "Death Stranding 2: On the Beach" },
-  { "slug": "monster-hunter-wilds", "name": "Monster Hunter Wilds" },
-  { "slug": "final-fantasy-vii-rebirth", "name": "Final Fantasy VII Rebirth" },
-  { "slug": "marvels-spider-man-2", "name": "Marvel's Spider-Man 2" },
-  { "slug": "silent-hill-f", "name": "Silent Hill f" },
-  { "slug": "elden-ring-nightreign", "name": "Elden Ring Nightreign" }
+  { "slug": "fatal-frame-ii-crimson-butterfly-remake", "name": "Fatal Frame II: Crimson Butterfly Remake", "ps": "concept/10016680" },
+  { "slug": "astro-bot", "name": "Astro Bot", "ps": "product/UP9000-PPSA21564_00-0000000000000000" },
+  { "slug": "ghost-of-yotei", "name": "Ghost of Yotei", "ps": "concept/10003923" },
+  { "slug": "death-stranding-2-on-the-beach", "name": "Death Stranding 2: On the Beach", "ps": "product/JP9000-PPSA02015_00-DS2OTB0000000001" },
+  { "slug": "monster-hunter-wilds", "name": "Monster Hunter Wilds", "ps": "product/UP0102-PPSA07862_00-MHWILDSSTANDARD0" },
+  { "slug": "final-fantasy-vii-rebirth", "name": "Final Fantasy VII Rebirth", "ps": "product/UP0082-PPSA08666_00-0783148264580163" },
+  { "slug": "marvels-spider-man-2", "name": "Marvel's Spider-Man 2", "ps": "product/UP9000-PPSA03016_00-MARVELSPIDERMAN2" },
+  { "slug": "silent-hill-f", "name": "Silent Hill f", "ps": "product/JP0101-PPSA21159_00-MAINGAME00000000" },
+  { "slug": "elden-ring-nightreign", "name": "Elden Ring Nightreign", "ps": "product/UP0700-PPSA25380_00-ERSL000000000000" }
 ]

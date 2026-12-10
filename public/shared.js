@@ -35,7 +35,8 @@ export async function api(path, opts) {
 
 // A game case with the real cover; a plain titled sleeve when no art came back
 export function caseHTML(g, cls = "") {
-  const img = g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  const src = g.cover && /image\.api\.playstation\.com/.test(g.cover) ? `${g.cover}?w=480` : g.cover;
+  const img = src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
   return `<div class="case ${cls}"><div class="art"><div class="ph"><small>PS5</small>${esc(g.name)}</div>${img}</div></div>`;
 }
 
@@ -49,13 +50,13 @@ export function verdict(g) {
     : { text: `Digital saves ${money(-d)}`, cls: "save" };
 }
 
-export function demoBanner(status) {
-  if (!status.demo && status.sources.ps && status.sources.disc) return "";
-  const missing = [!status.sources.ps && "PLATPRICES_KEY", !status.sources.disc && "SERPAPI_KEY"].filter(Boolean);
-  const msg = status.demo
-    ? "Demo mode: these prices are made up. Add <code>PLATPRICES_KEY</code> and <code>SERPAPI_KEY</code> as repository secrets to see live prices"
-    : `Partly live: add ${missing.map((k) => `<code>${k}</code>`).join(" and ")} as a repository secret to fill the rest`;
-  return `<div class="demo"><div class="wrap">${msg}</div></div>`;
+export function keysBanner(status) {
+  const keys = [!status.sources.bestbuy && "BESTBUY_KEY", !status.sources.ebay && "EBAY_CLIENT_ID", !status.sources.ebay && "EBAY_CLIENT_SECRET"].filter(Boolean);
+  if (!keys.length) return "";
+  const stores = [!status.sources.bestbuy && "Best Buy", !status.sources.ebay && "eBay"].filter(Boolean).join(" and ");
+  const list = keys.map((k) => `<code>${k}</code>`);
+  const named = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+  return `<div class="demo"><div class="wrap">PS Store prices are live. ${stores} disc prices start once ${named} ${keys.length > 1 ? "are" : "is"} added as repository secrets</div></div>`;
 }
 
 // Search box over the tracked games

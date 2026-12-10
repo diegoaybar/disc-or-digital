@@ -1,4 +1,4 @@
-import { $, esc, money, pct, api, caseHTML, verdict, demoBanner, wireSearch, ago, daysUntil } from "./shared.js";
+import { $, esc, money, pct, api, caseHTML, verdict, keysBanner, wireSearch, ago, daysUntil } from "./shared.js";
 
 let ALL = [];
 wireSearch($("#q"), $("#sg"), () => ALL);
@@ -47,6 +47,22 @@ function pick(g) {
   </a>`;
 }
 
+function psPick(g) {
+  if (!g) return pick(null);
+  const off = pct(g.ps.price, g.ps.regular), ends = g.ps.saleEnds ? daysUntil(g.ps.saleEnds) : null;
+  const ps = receipt("PlayStation Store", "Digital download", [
+    ["Price", money(g.ps.price)],
+    ...(off ? [["Was", `<s>${money(g.ps.regular)}</s>`]] : []),
+    ...(g.ps.lowest30 ? [["Low before sale", money(g.ps.lowest30)]] : []),
+  ], g.ps.price, off ? `${off}% off${ends != null && ends >= 0 ? `, ends in ${ends} d` : ""}` : "");
+  return `<a class="pick" href="game.html?g=${encodeURIComponent(g.slug)}">
+    <span class="eyebrow"><span>Biggest PS Store discount</span><span class="t3">PS5</span></span>
+    ${caseHTML(g)}
+    <div class="rcpts">${ps}</div>
+    <span class="nm">${esc(g.name)}</span>
+  </a>`;
+}
+
 function rank(games) {
   const max = Math.max(1, ...games.map((g) => Math.abs(g.gap || 0)));
   return `<thead><tr><th></th><th>Game</th><th class="n">PS Store</th><th class="n hide-sm">Best disc</th><th class="hide-sm">Store</th><th class="n">Difference</th></tr></thead><tbody>` +
@@ -68,12 +84,14 @@ async function load() {
   let data;
   try { data = await api("api/home.json"); }
   catch (e) { $("#pick").innerHTML = `<div class="empty">Couldn't reach the server: ${esc(e.message)}</div>`; return; }
-  $("#banner").innerHTML = demoBanner(data);
+  $("#banner").innerHTML = keysBanner(data);
   const gs = data.games;
   ALL = gs;
   const both = gs.filter((g) => g.gap != null);
+  const ranked = [...both].sort((a, b) => b.gap - a.gap).concat(gs.filter((g) => g.gap == null).sort((a, b) => (a.ps?.price ?? 999) - (b.ps?.price ?? 999)));
   const byGap = [...both].sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
-  $("#pick").innerHTML = pick(byGap[0]);
+  const sales = gs.filter((g) => g.ps && g.ps.price < g.ps.regular).sort((a, b) => pct(b.ps.price, b.ps.regular) - pct(a.ps.price, a.ps.regular));
+  $("#pick").innerHTML = byGap[0] ? pick(byGap[0]) : psPick(sales[0] || gs[0]);
 
   const disc = both.filter((g) => g.gap >= 1).sort((a, b) => b.gap - a.gap);
   const sale = gs.filter((g) => g.ps && g.ps.price < g.ps.regular).sort((a, b) => pct(b.ps.price, b.ps.regular) - pct(a.ps.price, a.ps.regular));
@@ -84,9 +102,9 @@ async function load() {
     [`${disc.length} of ${both.length}`, "Cheaper on disc today"],
   ].map(([v, l]) => `<div><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
 
-  $("#discCards").innerHTML = disc.length ? disc.slice(0, 6).map(card).join("") : `<div class="empty">No tracked game is cheaper on disc right now</div>`;
+  $("#discCards").innerHTML = disc.length ? disc.slice(0, 6).map(card).join("") : `<div class="empty">${data.sources.bestbuy || data.sources.ebay ? "No tracked game is cheaper on disc right now" : "Disc prices show up here once the Best Buy and eBay keys are added"}</div>`;
   $("#saleCards").innerHTML = sale.length ? sale.slice(0, 6).map(card).join("") : `<div class="empty">No tracked game is on sale on PS Store right now</div>`;
-  $("#rank").innerHTML = rank([...both].sort((a, b) => b.gap - a.gap).concat(gs.filter((g) => g.gap == null)));
+  $("#rank").innerHTML = rank(ranked);
   $("#updated").textContent = `Updated ${ago(data.generatedAt)}`;
 }
 $("#rank").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-href]"); if (tr && !e.target.closest("a")) location.href = tr.dataset.href; });
