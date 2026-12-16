@@ -24,7 +24,7 @@
     "lowest30": 49.99,
     "launch": 49.99
    },
-   "ps_checked": 1797298900381
+   "ps_checked": 1797387580901
   },
   "astro-bot": {
    "added": 1796902437400,
@@ -42,15 +42,15 @@
     "productId": "UP9000-PPSA21564_00-0000000000000000"
    },
    "ps": {
-    "price": 39.59,
+    "price": 59.99,
     "regular": 59.99,
     "plus": null,
-    "inPlusCatalog": false,
-    "saleEnds": "2026-12-15T07:59:00.000Z",
-    "lowest30": 39.59,
-    "launch": 59.99
+    "inPlusCatalog": true,
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
    },
-   "ps_checked": 1797298903131
+   "ps_checked": 1797387583811
   },
   "ghost-of-yotei": {
    "added": 1796902437400,
@@ -76,7 +76,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797298906119
+   "ps_checked": 1797387585875
   },
   "death-stranding-2-on-the-beach": {
    "added": 1796902437400,
@@ -94,15 +94,15 @@
     "productId": "JP9000-PPSA02015_00-DS2OTB0000000001"
    },
    "ps": {
-    "price": 39.89,
+    "price": 63.09,
     "regular": 69.99,
     "plus": null,
     "inPlusCatalog": true,
-    "saleEnds": "2026-12-15T07:59:00.000Z",
+    "saleEnds": null,
     "lowest30": 39.89,
     "launch": 69.99
    },
-   "ps_checked": 1797298909333
+   "ps_checked": 1797387588477
   },
   "monster-hunter-wilds": {
    "added": 1796902437400,
@@ -128,7 +128,7 @@
     "lowest30": 39.99,
     "launch": 69.99
    },
-   "ps_checked": 1797298912259
+   "ps_checked": 1797387591467
   },
   "final-fantasy-vii-rebirth": {
    "added": 1796902437400,
@@ -154,7 +154,7 @@
     "lowest30": 49.99,
     "launch": 69.99
    },
-   "ps_checked": 1797298915344
+   "ps_checked": 1797387594529
   },
   "marvels-spider-man-2": {
    "added": 1796902437400,
@@ -180,7 +180,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797298918154
+   "ps_checked": 1797387597766
   },
   "silent-hill-f": {
    "added": 1796902437400,
@@ -206,7 +206,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797298920847
+   "ps_checked": 1797387600712
   },
   "elden-ring-nightreign": {
    "added": 1796902437400,
@@ -233,7 +233,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797298923641
+   "ps_checked": 1797387603794
   }
  }
 }
