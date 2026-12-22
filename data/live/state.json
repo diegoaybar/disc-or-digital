@@ -16,15 +16,15 @@
     "productId": "JP0106-PPSA32802_00-CRIBATTFFF000020"
    },
    "ps": {
-    "price": 29.99,
+    "price": 49.99,
     "regular": 49.99,
     "plus": null,
     "inPlusCatalog": false,
-    "saleEnds": "2026-12-22T07:59:00.000Z",
-    "lowest30": 49.99,
-    "launch": 49.99
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
    },
-   "ps_checked": 1797899688615
+   "ps_checked": 1797947984745
   },
   "astro-bot": {
    "added": 1796902437400,
@@ -50,7 +50,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797899691462
+   "ps_checked": 1797947987338
   },
   "ghost-of-yotei": {
    "added": 1796902437400,
@@ -76,7 +76,7 @@
     "lowest30": 69.99,
     "launch": 69.99
    },
-   "ps_checked": 1797899694054
+   "ps_checked": 1797947990077
   },
   "death-stranding-2-on-the-beach": {
    "added": 1796902437400,
@@ -102,7 +102,7 @@
     "lowest30": 39.89,
     "launch": 69.99
    },
-   "ps_checked": 1797899696743
+   "ps_checked": 1797947993019
   },
   "monster-hunter-wilds": {
    "added": 1796902437400,
@@ -128,7 +128,7 @@
     "lowest30": 39.99,
     "launch": 69.99
    },
-   "ps_checked": 1797899699482
+   "ps_checked": 1797947995807
   },
   "final-fantasy-vii-rebirth": {
    "added": 1796902437400,
@@ -146,15 +146,15 @@
     "productId": "UP0082-PPSA08666_00-0783148264580163"
    },
    "ps": {
-    "price": 7.49,
+    "price": 49.99,
     "regular": 49.99,
     "plus": null,
     "inPlusCatalog": false,
-    "saleEnds": "2026-12-22T07:59:00.000Z",
-    "lowest30": 49.99,
-    "launch": 69.99
+    "saleEnds": null,
+    "lowest30": null,
+    "launch": null
    },
-   "ps_checked": 1797899702113
+   "ps_checked": 1797947998522
   },
   "marvels-spider-man-2": {
    "added": 1796902437400,
@@ -180,7 +180,7 @@
     "lowest30": null,
     "launch": null
    },
-   "ps_checked": 1797899706248
+   "ps_checked": 1797948001966
   },
   "silent-hill-f": {
    "added": 1796902437400,
@@ -206,7 +206,7 @@
     "lowest30": 69.99,
     "launch": 69.99
    },
-   "ps_checked": 1797899708988
+   "ps_checked": 1797948004880
   },
   "elden-ring-nightreign": {
    "added": 1796902437400,
@@ -233,7 +233,7 @@
     "lowest30": 39.99,
     "launch": 39.99
    },
-   "ps_checked": 1797899711627
+   "ps_checked": 1797948007860
   }
  }
 }
